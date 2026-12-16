@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bbefe68dcc93a0ab9506",
+  "position": {
+    "x": 850,
+    "y": 295,
+    "z": 43,
+    "height": 410,
+    "width": 410,
+    "tabOrder": 43
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "method_by_incident"
+                    }
+                  },
+                  "Property": "incident_type"
+                }
+              },
+              "queryRef": "method_by_incident.incident_type",
+              "nativeQueryRef": "incident_type",
+              "active": true,
+              "displayName": "Incident type"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "methods"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "methods.method",
+              "nativeQueryRef": "method",
+              "displayName": "Method"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Detected Share by Type"
+                }
+              },
+              "queryRef": "_Measures.Detected Share by Type",
+              "nativeQueryRef": "Detected Share by Type",
+              "displayName": "Detected"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Share of incidents detected by type'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

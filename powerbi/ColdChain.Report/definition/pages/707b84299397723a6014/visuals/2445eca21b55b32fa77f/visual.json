@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2445eca21b55b32fa77f",
+  "position": {
+    "x": 20,
+    "y": 395,
+    "z": 43,
+    "height": 310,
+    "width": 810,
+    "tabOrder": 43
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "edge_benchmark"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "edge_benchmark.model",
+              "nativeQueryRef": "model",
+              "displayName": "Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "edge_benchmark"
+                    }
+                  },
+                  "Property": "format"
+                }
+              },
+              "queryRef": "edge_benchmark.format",
+              "nativeQueryRef": "format",
+              "displayName": "Format"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "edge_benchmark"
+                    }
+                  },
+                  "Property": "runtime"
+                }
+              },
+              "queryRef": "edge_benchmark.runtime",
+              "nativeQueryRef": "runtime",
+              "displayName": "Runtime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "edge_benchmark"
+                    }
+                  },
+                  "Property": "size_kb"
+                }
+              },
+              "queryRef": "edge_benchmark.size_kb",
+              "nativeQueryRef": "size_kb",
+              "displayName": "Size (KB)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "edge_benchmark"
+                    }
+                  },
+                  "Property": "ms_per_minute"
+                }
+              },
+              "queryRef": "edge_benchmark.ms_per_minute",
+              "nativeQueryRef": "ms_per_minute",
+              "displayName": "ms per reading"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "edge_benchmark"
+                    }
+                  },
+                  "Property": "agreement_with_training_model"
+                }
+              },
+              "queryRef": "edge_benchmark.agreement_with_training_model",
+              "nativeQueryRef": "agreement_with_training_model",
+              "displayName": "Agreement"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "edge_benchmark"
+                    }
+                  },
+                  "Property": "accuracy_on_windows"
+                }
+              },
+              "queryRef": "edge_benchmark.accuracy_on_windows",
+              "nativeQueryRef": "accuracy_on_windows",
+              "displayName": "Window accuracy"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Benchmark'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

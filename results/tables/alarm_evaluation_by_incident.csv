@@ -1,0 +1,13 @@
+method,incident_type,incidents,detected_share,breaches,alarm_before_breach_share,median_lead_minutes
+Logger rule: above 8 C for 10 min,compressor_failure,25,0.96,25,0.96,27.5
+Logger rule: above 8 C for 10 min,door_ajar,22,0.591,8,1.0,24.0
+Logger rule: above 8 C for 10 min,door_traffic,2,0.0,2,0.0,
+Logger rule: above 8 C for 10 min,power_outage,17,1.0,16,1.0,24.0
+"Gradient boosting (ONNX), threshold 0.98",compressor_failure,25,0.96,25,0.96,49.5
+"Gradient boosting (ONNX), threshold 0.98",door_ajar,22,0.909,8,1.0,39.0
+"Gradient boosting (ONNX), threshold 0.98",door_traffic,2,0.5,2,0.0,-1.0
+"Gradient boosting (ONNX), threshold 0.98",power_outage,17,1.0,16,1.0,39.5
+"1-D CNN (TFLite), threshold 0.99",compressor_failure,25,1.0,25,0.84,16.0
+"1-D CNN (TFLite), threshold 0.99",door_ajar,22,0.591,8,0.25,-6.0
+"1-D CNN (TFLite), threshold 0.99",door_traffic,2,0.0,2,0.0,
+"1-D CNN (TFLite), threshold 0.99",power_outage,17,1.0,16,0.812,11.5

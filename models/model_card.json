@@ -1,0 +1,38 @@
+{
+  "classes": [
+    "normal",
+    "excursion",
+    "sensor_fault"
+  ],
+  "thresholds": {
+    "gbm": 0.98,
+    "cnn": 0.99
+  },
+  "history_minutes": 120,
+  "cnn_window_minutes": 60,
+  "gbm_features": [
+    "last",
+    "mean_10",
+    "mean_60",
+    "std_30",
+    "min_60",
+    "max_60",
+    "slope_10",
+    "slope_30",
+    "min_slope5_60",
+    "max_slope5_60",
+    "frac_above_8_30",
+    "frac_impossible_30",
+    "max_step_10",
+    "missing_frac_30",
+    "last_minus_median_120",
+    "mean10_minus_prev60",
+    "cooling_runs_60",
+    "minutes_since_cooling",
+    "range_120",
+    "since_cooling_vs_own_p90",
+    "slope30_minus_own_p90"
+  ],
+  "alarm_rule": "open after 3 consecutive minutes at or above threshold; close after 10 below half",
+  "sensor_fault_threshold": 0.5
+}

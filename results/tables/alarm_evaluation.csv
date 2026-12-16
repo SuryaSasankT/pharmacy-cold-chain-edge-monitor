@@ -1,0 +1,4 @@
+method,incidents,detected_share,breaches,alarm_before_breach_share,median_lead_minutes,median_minutes_from_start,false_alarms_per_fridge_week,false_alarms_from_sensor_faults,sensor_faults,sensor_faults_flagged_share
+Logger rule: above 8 C for 10 min,66,0.818,51,0.941,26.0,57.0,3.16,20,20,0.0
+"Gradient boosting (ONNX), threshold 0.98",66,0.939,51,0.941,40.0,41.0,0.24,0,20,1.0
+"1-D CNN (TFLite), threshold 0.99",66,0.833,51,0.706,13.0,67.0,0.46,0,20,1.0

@@ -1,0 +1,155 @@
+table incidents
+	lineageTag: 0ce94d9e-2bc4-4dea-8be8-7919360a0ed7
+
+	column kind
+		dataType: string
+		lineageTag: ee5137a8-fe9f-4bd8-9e5f-523954adf332
+		summarizeBy: none
+		sourceColumn: kind
+
+	column start
+		dataType: int64
+		lineageTag: b99ab93f-9f8b-4eec-96c4-0aef9353cb20
+		summarizeBy: none
+		sourceColumn: start
+
+	column end
+		dataType: int64
+		lineageTag: dddafc69-200c-4152-969b-991f0b89b1e4
+		summarizeBy: none
+		sourceColumn: end
+
+	column severity
+		dataType: double
+		lineageTag: bde0eb83-3e58-4b53-9b92-d6b635fd2506
+		summarizeBy: none
+		sourceColumn: severity
+
+	column breach
+		dataType: double
+		lineageTag: 6c72cd18-41d4-4a62-9b0e-b850d0f8f887
+		summarizeBy: none
+		sourceColumn: breach
+
+	column recovered
+		dataType: int64
+		lineageTag: 46affc0c-fa6a-4e21-bd18-f153224f7829
+		summarizeBy: none
+		sourceColumn: recovered
+
+	column peak_c
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3b0cfae8-fc0e-4789-8adf-46ac10c4b7b0
+		summarizeBy: none
+		sourceColumn: peak_c
+
+	column fridge_id
+		dataType: string
+		lineageTag: 441b9c58-2c4f-4545-99bd-47a3756dd681
+		summarizeBy: none
+		sourceColumn: fridge_id
+
+	column incident_id
+		dataType: string
+		lineageTag: 728f963a-4498-43fa-8adc-9778a23c62a9
+		summarizeBy: none
+		sourceColumn: incident_id
+
+	column logger_alarm_minute
+		dataType: double
+		formatString: 0
+		lineageTag: ff91ec6c-c444-492c-a225-93319916978c
+		summarizeBy: none
+		sourceColumn: logger_alarm_minute
+
+	column logger_minutes_from_start
+		dataType: double
+		formatString: 0
+		lineageTag: 402416f7-11d3-44cf-b8a1-3ae480b4a608
+		summarizeBy: none
+		sourceColumn: logger_minutes_from_start
+
+	column logger_lead_minutes
+		dataType: double
+		formatString: 0
+		lineageTag: a8cb0b98-473e-4243-a5c3-d95f66567f07
+		summarizeBy: none
+		sourceColumn: logger_lead_minutes
+
+	column gbm_alarm_minute
+		dataType: double
+		formatString: 0
+		lineageTag: 1f8020a2-4ec6-4243-af9b-afe4f2cafa12
+		summarizeBy: none
+		sourceColumn: gbm_alarm_minute
+
+	column gbm_minutes_from_start
+		dataType: double
+		formatString: 0
+		lineageTag: f73ec5e0-668e-4da7-8ca6-5f1ac84c5b1b
+		summarizeBy: none
+		sourceColumn: gbm_minutes_from_start
+
+	column gbm_lead_minutes
+		dataType: double
+		formatString: 0
+		lineageTag: 48eb63a9-2134-4992-a9aa-1fa8ad51b921
+		summarizeBy: none
+		sourceColumn: gbm_lead_minutes
+
+	column cnn_alarm_minute
+		dataType: double
+		formatString: 0
+		lineageTag: d32e8321-0ed0-4440-8db7-699d243724aa
+		summarizeBy: none
+		sourceColumn: cnn_alarm_minute
+
+	column cnn_minutes_from_start
+		dataType: double
+		formatString: 0
+		lineageTag: 2fc27800-a2f3-4030-9ad4-b37bac325053
+		summarizeBy: none
+		sourceColumn: cnn_minutes_from_start
+
+	column cnn_lead_minutes
+		dataType: double
+		formatString: 0
+		lineageTag: 09de45c9-9215-4333-b291-6ce8a2796d0b
+		summarizeBy: none
+		sourceColumn: cnn_lead_minutes
+
+	column start_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: a25d266a-ff4b-4673-a9ae-7ba28df7ff12
+		summarizeBy: none
+		sourceColumn: start_ts
+
+	column breach_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 34295227-8d9f-46ae-822d-dfa2d9958945
+		summarizeBy: none
+		sourceColumn: breach_ts
+
+	column duration_hours
+		dataType: double
+		lineageTag: 996efde5-3d96-48a4-9a18-c538a005f248
+		summarizeBy: none
+		sourceColumn: duration_hours
+
+	column incident_type
+		dataType: string
+		lineageTag: 256b4eff-3c99-4bc0-bf4b-0685041c26f1
+		summarizeBy: none
+		sourceColumn: incident_type
+
+	partition incidents = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "incidents.parquet"))
+				in
+				    Source
+

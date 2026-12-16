@@ -1,0 +1,75 @@
+table edge_benchmark
+	lineageTag: 72da24b8-8057-4f94-9456-9fb0c54dcfba
+
+	column model
+		dataType: string
+		lineageTag: 4a7e5f2c-33a7-4b8d-a7ed-d96882818987
+		summarizeBy: none
+		sourceColumn: model
+
+	column runtime
+		dataType: string
+		lineageTag: 25b6d674-bb76-46da-8eb6-e77f423a311e
+		summarizeBy: none
+		sourceColumn: runtime
+
+	column format
+		dataType: string
+		lineageTag: 6893cd7f-953b-44a3-bc74-fc107e5a6975
+		summarizeBy: none
+		sourceColumn: format
+
+	column size_kb
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 63ab35d2-18f1-4340-924f-de551cb4ccea
+		summarizeBy: none
+		sourceColumn: size_kb
+
+	column ms_per_minute
+		dataType: double
+		formatString: 0.000
+		lineageTag: a4e5065f-bb77-4e70-8ba1-a47b031d8459
+		summarizeBy: none
+		sourceColumn: ms_per_minute
+
+	column agreement_with_training_model
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d1d4588c-4b5e-41d5-a73a-4440374896ac
+		summarizeBy: none
+		sourceColumn: agreement_with_training_model
+
+	column max_probability_difference
+		dataType: double
+		lineageTag: fe6f7a1a-be1b-4033-8936-ea3f294eedb4
+		summarizeBy: none
+		sourceColumn: max_probability_difference
+
+	column accuracy_on_windows
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 71a8ac4c-60ce-4689-ba4e-40192a614800
+		summarizeBy: none
+		sourceColumn: accuracy_on_windows
+
+	column of_which_window_features_ms
+		dataType: double
+		lineageTag: ba116e5f-c585-4670-b15f-e63278f928e9
+		summarizeBy: none
+		sourceColumn: of_which_window_features_ms
+
+	column windows_compared
+		dataType: int64
+		lineageTag: f8afaa62-416b-4d75-9db9-74196d34e26e
+		summarizeBy: none
+		sourceColumn: windows_compared
+
+	partition edge_benchmark = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "edge_benchmark.parquet"))
+				in
+				    Source
+

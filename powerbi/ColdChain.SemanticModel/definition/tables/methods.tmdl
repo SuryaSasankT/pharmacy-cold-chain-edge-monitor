@@ -1,0 +1,25 @@
+table methods
+	lineageTag: fe5d0d37-1ef7-48e9-b0ed-937e83d62c63
+
+	column method
+		dataType: string
+		lineageTag: 8068a03a-708a-4d35-a120-9931e8abde26
+		summarizeBy: none
+		sourceColumn: method
+		sortByColumn: method_order
+
+	column method_order
+		dataType: int64
+		isHidden
+		lineageTag: ad94fe34-13d7-4339-9cdf-91f472f23260
+		summarizeBy: none
+		sourceColumn: method_order
+
+	partition methods = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "methods.parquet"))
+				in
+				    Source
+

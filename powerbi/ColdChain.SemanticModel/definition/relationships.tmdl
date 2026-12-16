@@ -1,0 +1,24 @@
+relationship c1b7574e-9160-dbfd-e530-3f81ed1c69b2
+	fromColumn: fridge_minute.fridge_id
+	toColumn: fridges.fridge_id
+
+relationship eaafa0e7-7432-a9af-be77-7e34ae070fe7
+	fromColumn: incidents.fridge_id
+	toColumn: fridges.fridge_id
+
+relationship c1bf4a26-b6aa-b5df-415e-426db77a8603
+	fromColumn: alarms.fridge_id
+	toColumn: fridges.fridge_id
+
+relationship ae761e6e-5b1c-d62e-00f6-c8f93040c4ea
+	fromColumn: alarms.method
+	toColumn: methods.method
+
+relationship 578a82c3-bb01-68c8-66f1-8a86b8f2ad52
+	fromColumn: method_summary.method_short
+	toColumn: methods.method
+
+relationship 6073e292-3706-af97-e0aa-e6461e6d6fe4
+	fromColumn: method_by_incident.method_short
+	toColumn: methods.method
+

@@ -1,0 +1,83 @@
+table method_summary
+	lineageTag: e44ce089-ed7f-4c01-9c8d-d53bd113c23d
+
+	column method
+		dataType: string
+		lineageTag: 0eadcdcc-ec12-430b-9e66-969660f66f0f
+		summarizeBy: none
+		sourceColumn: method
+
+	column incidents
+		dataType: int64
+		lineageTag: d8e604d9-711e-4bdd-b0f6-5297af0d5208
+		summarizeBy: none
+		sourceColumn: incidents
+
+	column detected_share
+		dataType: double
+		lineageTag: 48297527-98f7-4e40-b380-b8c1ac062a12
+		summarizeBy: none
+		sourceColumn: detected_share
+
+	column breaches
+		dataType: int64
+		lineageTag: 69eed380-dc97-4dae-b3ab-33d144776395
+		summarizeBy: none
+		sourceColumn: breaches
+
+	column alarm_before_breach_share
+		dataType: double
+		lineageTag: c5ac7960-087b-4320-b931-72289d33db46
+		summarizeBy: none
+		sourceColumn: alarm_before_breach_share
+
+	column median_lead_minutes
+		dataType: double
+		lineageTag: 703b15b8-7068-4822-9387-5d70c47f4719
+		summarizeBy: none
+		sourceColumn: median_lead_minutes
+
+	column median_minutes_from_start
+		dataType: double
+		lineageTag: 497f65aa-5c65-45ee-87f4-17676d01c526
+		summarizeBy: none
+		sourceColumn: median_minutes_from_start
+
+	column false_alarms_per_fridge_week
+		dataType: double
+		lineageTag: 96292b71-9eef-4188-ae5f-bac6865d9bc3
+		summarizeBy: none
+		sourceColumn: false_alarms_per_fridge_week
+
+	column false_alarms_from_sensor_faults
+		dataType: int64
+		lineageTag: d5e6e129-cfda-4711-8c4c-47ccd3659d90
+		summarizeBy: none
+		sourceColumn: false_alarms_from_sensor_faults
+
+	column sensor_faults
+		dataType: int64
+		lineageTag: e3d00563-78d3-4df2-9d2e-6e86ea1bdcf6
+		summarizeBy: none
+		sourceColumn: sensor_faults
+
+	column sensor_faults_flagged_share
+		dataType: double
+		lineageTag: a867a415-8841-4dcd-b743-accfa956a63a
+		summarizeBy: none
+		sourceColumn: sensor_faults_flagged_share
+
+	column method_short
+		dataType: string
+		lineageTag: ea74444b-904e-484a-9c64-42c73fe95038
+		summarizeBy: none
+		sourceColumn: method_short
+
+	partition method_summary = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "method_summary.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9d7b5cc01124c4706800",
+  "position": {
+    "x": 235,
+    "y": 78,
+    "z": 11,
+    "height": 58,
+    "width": 205,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "incident_type"
+                }
+              },
+              "queryRef": "incidents.incident_type",
+              "nativeQueryRef": "incident_type",
+              "active": true,
+              "displayName": "Incident type"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

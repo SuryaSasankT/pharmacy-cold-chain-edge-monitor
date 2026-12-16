@@ -1,0 +1,87 @@
+table fridge_minute
+	lineageTag: 25c3b302-0039-415f-b6b6-3e372d584c08
+
+	column fridge_id
+		dataType: string
+		lineageTag: 48d83cb3-65cc-4513-86ba-e475b3817faa
+		summarizeBy: none
+		sourceColumn: fridge_id
+
+	column ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 283bf828-bf6c-4ba6-ad63-ee128c2d513a
+		summarizeBy: none
+		sourceColumn: ts
+
+	column air_temp_c
+		dataType: double
+		lineageTag: c45e9af7-c17d-46aa-bae5-a365b845428f
+		summarizeBy: none
+		sourceColumn: air_temp_c
+
+	column product_temp_c
+		dataType: double
+		lineageTag: 975a92e1-1bd6-43e8-aa81-1301ec0f78b3
+		summarizeBy: none
+		sourceColumn: product_temp_c
+
+	column reading_c
+		dataType: double
+		lineageTag: 0245a5d0-a9e2-4a41-a882-1a04aee53b1b
+		summarizeBy: none
+		sourceColumn: reading_c
+
+	column label
+		dataType: string
+		lineageTag: d6175486-08e9-43eb-8e56-e1130072650b
+		summarizeBy: none
+		sourceColumn: label
+
+	column incident
+		dataType: string
+		lineageTag: 550be440-0dbb-463c-8904-2f9c93793d63
+		summarizeBy: none
+		sourceColumn: incident
+
+	column minute
+		dataType: int64
+		lineageTag: 0573b77f-151a-44d2-871c-c62161bca6b8
+		summarizeBy: none
+		sourceColumn: minute
+
+	column gbm_excursion
+		dataType: double
+		lineageTag: 108fdbfd-d10e-43e9-90e9-0458d586bde4
+		summarizeBy: none
+		sourceColumn: gbm_excursion
+
+	column gbm_sensor_fault
+		dataType: double
+		lineageTag: 9da85a7d-abb5-4410-a626-75239f3ec926
+		summarizeBy: none
+		sourceColumn: gbm_sensor_fault
+
+	column cnn_excursion
+		dataType: double
+		lineageTag: 3a3403f0-fdf8-448a-837c-f5e193d0d005
+		summarizeBy: none
+		sourceColumn: cnn_excursion
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 10770f3c-5fe4-405b-843e-9eaafa360f8b
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fridge_minute = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fridge_minute.parquet"))
+				in
+				    Source
+

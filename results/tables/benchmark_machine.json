@@ -1,0 +1,6 @@
+{
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "processor": "x86_64",
+  "note": "single-thread timings on this machine; not measured on a Raspberry Pi"
+}

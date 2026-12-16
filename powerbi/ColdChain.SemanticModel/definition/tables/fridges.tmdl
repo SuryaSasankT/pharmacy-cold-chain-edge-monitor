@@ -1,0 +1,42 @@
+table fridges
+	lineageTag: 822bc273-b83e-43cc-895a-3cd096de82bd
+
+	column fridge_id
+		dataType: string
+		lineageTag: 3272db79-2f83-4f42-853d-2176153150ee
+		summarizeBy: none
+		sourceColumn: fridge_id
+
+	column minutes
+		dataType: int64
+		lineageTag: 74263fd6-322a-41b9-86bd-d99410f8a311
+		summarizeBy: none
+		sourceColumn: minutes
+
+	column first_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4845d224-93e4-4fe9-ad92-d432674eb26c
+		summarizeBy: none
+		sourceColumn: first_ts
+
+	column incidents
+		dataType: int64
+		lineageTag: 6ad5f671-3a83-4fa3-873c-1e74a7d7a4e4
+		summarizeBy: none
+		sourceColumn: incidents
+
+	column sensor_faults
+		dataType: int64
+		lineageTag: a2efec97-1b7c-41c2-957b-fb80581b4657
+		summarizeBy: none
+		sourceColumn: sensor_faults
+
+	partition fridges = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fridges.parquet"))
+				in
+				    Source
+

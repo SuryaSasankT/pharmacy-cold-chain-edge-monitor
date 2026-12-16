@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ColdChain"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d30eb3ec-8faa-405f-a68f-1eed2113748d"
+  }
+}

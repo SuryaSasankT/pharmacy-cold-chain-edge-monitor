@@ -1,0 +1,62 @@
+table alarms
+	lineageTag: 5ed5abf3-b831-46ed-b08f-770a21e1ae7a
+
+	column method
+		dataType: string
+		lineageTag: 20680cb1-539b-4ac9-abc5-0cb1d7a18845
+		summarizeBy: none
+		sourceColumn: method
+
+	column fridge_id
+		dataType: string
+		lineageTag: f35934ae-9705-4a39-904b-05e76be42316
+		summarizeBy: none
+		sourceColumn: fridge_id
+
+	column minute
+		dataType: int64
+		lineageTag: a1073325-5587-4982-9919-f5975fbf8985
+		summarizeBy: none
+		sourceColumn: minute
+
+	column ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 8b1f9502-7e03-40be-b95a-e780e217321f
+		summarizeBy: none
+		sourceColumn: ts
+
+	column justified
+		dataType: int64
+		lineageTag: 63383aba-e3b3-4199-95f2-cb2bc4d2e9e2
+		summarizeBy: none
+		sourceColumn: justified
+
+	column context
+		dataType: string
+		lineageTag: d8073f02-d0d3-471d-8c7b-79d8e595372f
+		summarizeBy: none
+		sourceColumn: context
+
+	column reading_c
+		dataType: double
+		formatString: 0.00
+		lineageTag: ac803572-f2dc-4af6-b4b7-e034395cea1b
+		summarizeBy: none
+		sourceColumn: reading_c
+
+	column product_temp_c
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9a95b8b8-dcd2-43b6-b7c2-3043ec4ca047
+		summarizeBy: none
+		sourceColumn: product_temp_c
+
+	partition alarms = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "alarms.parquet"))
+				in
+				    Source
+

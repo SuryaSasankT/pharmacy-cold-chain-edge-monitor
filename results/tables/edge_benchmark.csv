@@ -1,0 +1,4 @@
+model,runtime,format,size_kb,ms_per_minute,agreement_with_training_model,max_probability_difference,accuracy_on_windows,of_which_window_features_ms,windows_compared
+Gradient boosting,ONNX Runtime,ONNX,1433.2,0.819,1.0,5.364418029785156e-07,0.9604,0.496,57509
+1-D CNN,LiteRT,TFLite fp32,10.6,0.025,1.0,2.86102294921875e-06,0.938,,57509
+1-D CNN,LiteRT,TFLite int8,8.7,0.024,0.9762,0.8386654257774353,0.924,,57509

@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "42c64dd90c9eab97e93d",
+  "position": {
+    "x": 20,
+    "y": 85,
+    "z": 40,
+    "height": 200,
+    "width": 1240,
+    "tabOrder": 40
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "methods"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "methods.method",
+              "nativeQueryRef": "method",
+              "displayName": "Method"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Detected Share"
+                }
+              },
+              "queryRef": "_Measures.Detected Share",
+              "nativeQueryRef": "Detected Share",
+              "displayName": "Incidents detected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Alarm Before Breach"
+                }
+              },
+              "queryRef": "_Measures.Alarm Before Breach",
+              "nativeQueryRef": "Alarm Before Breach",
+              "displayName": "Alarm before breach"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median Lead Minutes"
+                }
+              },
+              "queryRef": "_Measures.Median Lead Minutes",
+              "nativeQueryRef": "Median Lead Minutes",
+              "displayName": "Median warning (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "False Alarms per Fridge Week"
+                }
+              },
+              "queryRef": "_Measures.False Alarms per Fridge Week",
+              "nativeQueryRef": "False Alarms per Fridge Week",
+              "displayName": "False alarms per fridge-week"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Sensor Faults Flagged"
+                }
+              },
+              "queryRef": "_Measures.Sensor Faults Flagged",
+              "nativeQueryRef": "Sensor Faults Flagged",
+              "displayName": "Sensor faults flagged"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "methods"
+                  }
+                },
+                "Property": "method"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Headline comparison on the test fleet'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

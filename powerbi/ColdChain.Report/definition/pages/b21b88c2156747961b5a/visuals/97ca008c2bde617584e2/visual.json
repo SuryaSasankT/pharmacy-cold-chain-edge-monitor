@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "97ca008c2bde617584e2",
+  "position": {
+    "x": 430,
+    "y": 245,
+    "z": 41,
+    "height": 460,
+    "width": 830,
+    "tabOrder": 41
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "fridge_id"
+                }
+              },
+              "queryRef": "incidents.fridge_id",
+              "nativeQueryRef": "fridge_id",
+              "displayName": "Fridge"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "incident_type"
+                }
+              },
+              "queryRef": "incidents.incident_type",
+              "nativeQueryRef": "incident_type",
+              "displayName": "Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "start_ts"
+                }
+              },
+              "queryRef": "incidents.start_ts",
+              "nativeQueryRef": "start_ts",
+              "displayName": "Started"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "breach_ts"
+                }
+              },
+              "queryRef": "incidents.breach_ts",
+              "nativeQueryRef": "breach_ts",
+              "displayName": "Product above 8 C"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "peak_c"
+                }
+              },
+              "queryRef": "incidents.peak_c",
+              "nativeQueryRef": "peak_c",
+              "displayName": "Peak air C"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "logger_lead_minutes"
+                }
+              },
+              "queryRef": "incidents.logger_lead_minutes",
+              "nativeQueryRef": "logger_lead_minutes",
+              "displayName": "Logger warning (min)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incidents"
+                    }
+                  },
+                  "Property": "gbm_lead_minutes"
+                }
+              },
+              "queryRef": "incidents.gbm_lead_minutes",
+              "nativeQueryRef": "gbm_lead_minutes",
+              "displayName": "Model warning (min)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "incidents"
+                  }
+                },
+                "Property": "start_ts"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Incidents (warning = minutes from first alarm to product breach)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

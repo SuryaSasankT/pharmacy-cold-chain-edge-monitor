@@ -1,0 +1,59 @@
+table method_by_incident
+	lineageTag: 09862bc2-edd8-49b1-b4ba-20d02e6633e6
+
+	column method
+		dataType: string
+		lineageTag: 40336d69-8040-450e-b88a-c4ab696b6db3
+		summarizeBy: none
+		sourceColumn: method
+
+	column incident_type
+		dataType: string
+		lineageTag: 1d61be1d-e4f2-4344-8950-7356ad3a9e0c
+		summarizeBy: none
+		sourceColumn: incident_type
+
+	column incidents
+		dataType: int64
+		lineageTag: 23cd5424-1585-499a-8212-ffcc1eada104
+		summarizeBy: none
+		sourceColumn: incidents
+
+	column detected_share
+		dataType: double
+		lineageTag: c3dd79fa-8fef-4179-8d96-947fbbef46f4
+		summarizeBy: none
+		sourceColumn: detected_share
+
+	column breaches
+		dataType: int64
+		lineageTag: 219185f7-f2de-4dff-bed3-f2ad4ad39839
+		summarizeBy: none
+		sourceColumn: breaches
+
+	column alarm_before_breach_share
+		dataType: double
+		lineageTag: 8cb635e3-8291-4c54-98c0-4a2c2825db90
+		summarizeBy: none
+		sourceColumn: alarm_before_breach_share
+
+	column median_lead_minutes
+		dataType: double
+		lineageTag: 496d8ab3-83cf-4e0b-a206-14b5de82477f
+		summarizeBy: none
+		sourceColumn: median_lead_minutes
+
+	column method_short
+		dataType: string
+		lineageTag: 93736722-187e-4dd5-b30c-4835fee95936
+		summarizeBy: none
+		sourceColumn: method_short
+
+	partition method_by_incident = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "method_by_incident.parquet"))
+				in
+				    Source
+

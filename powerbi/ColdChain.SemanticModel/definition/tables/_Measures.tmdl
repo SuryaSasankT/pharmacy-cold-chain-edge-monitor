@@ -1,0 +1,126 @@
+table _Measures
+	lineageTag: aeff6d7a-56d8-4932-b52a-83adeefa62fb
+
+	measure Fridges = COUNTROWS(fridges)
+		formatString: #,0
+		lineageTag: 07e42911-2a6e-4069-9980-428e9384be82
+
+	measure 'Fridge Days' = DIVIDE(COUNTROWS(fridge_minute), 1440)
+		formatString: #,0
+		lineageTag: d4da2789-cce3-4b2b-ae86-6c375eaff469
+
+	measure Incidents = CALCULATE(COUNTROWS(incidents), incidents[kind] <> "sensor_fault")
+		formatString: #,0
+		lineageTag: e5ab7d78-a729-49b5-b38f-32c12d28734b
+
+	measure 'Sensor Faults' = CALCULATE(COUNTROWS(incidents), incidents[kind] = "sensor_fault")
+		formatString: #,0
+		lineageTag: af216d4f-e6b0-45ca-859e-3cc88d005560
+
+	measure Breaches = CALCULATE(COUNTROWS(incidents), NOT ISBLANK(incidents[breach]))
+		formatString: #,0
+		lineageTag: 1e6e7e7a-0a34-4e39-bac8-65e440735afe
+
+	measure 'Product Above 8C' = DIVIDE(CALCULATE(COUNTROWS(fridge_minute), fridge_minute[product_temp_c] > 8), COUNTROWS(fridge_minute))
+		formatString: 0.0%
+		lineageTag: 31bf89e1-bcbf-44ce-95a6-feb0b1dba7b9
+
+	measure 'Missing Readings' = DIVIDE(CALCULATE(COUNTROWS(fridge_minute), ISBLANK(fridge_minute[reading_c])), COUNTROWS(fridge_minute))
+		formatString: 0.0%
+		lineageTag: f3dccd6f-8187-4ea4-973c-8da1a39e6411
+
+	measure 'Reading C' = AVERAGE(fridge_minute[reading_c])
+		formatString: 0.00
+		lineageTag: bb870af1-fd00-4a15-9380-b95cc0371759
+
+	measure 'Air C' = AVERAGE(fridge_minute[air_temp_c])
+		formatString: 0.00
+		lineageTag: 25a19135-a463-4024-acb9-2ff159efc3d4
+
+	measure 'Product C' = AVERAGE(fridge_minute[product_temp_c])
+		formatString: 0.00
+		lineageTag: 58d9b86c-3e64-4c9b-9d84-b071638f4063
+
+	measure 'P Excursion' = AVERAGE(fridge_minute[gbm_excursion])
+		formatString: 0.00
+		lineageTag: 193dade4-0157-4ae0-9838-9bc380d19ab2
+
+	measure 'P Sensor Fault' = AVERAGE(fridge_minute[gbm_sensor_fault])
+		formatString: 0.00
+		lineageTag: ab5a18ce-09cf-4d4b-91b9-b3b0965e3835
+
+	measure Alarms = COUNTROWS(alarms)
+		formatString: #,0
+		lineageTag: 24b47221-06c8-4225-9675-d0b2191d4086
+
+	measure 'False Alarms' = CALCULATE(COUNTROWS(alarms), alarms[justified] = 0)
+		formatString: #,0
+		lineageTag: 7d942ead-1cfd-4d7c-8b07-31321f2143e0
+
+	measure 'Detected Share' = AVERAGE(method_summary[detected_share])
+		formatString: 0.0%
+		lineageTag: d985b87d-314f-45db-b635-05a9ab3b8653
+
+	measure 'Alarm Before Breach' = AVERAGE(method_summary[alarm_before_breach_share])
+		formatString: 0.0%
+		lineageTag: 4bdf03e8-6b9d-4f6f-a880-2c9e5f7578de
+
+	measure 'Median Lead Minutes' = AVERAGE(method_summary[median_lead_minutes])
+		formatString: #,0
+		lineageTag: 54474fd5-ce97-4440-9934-6647b7a540eb
+
+	measure 'False Alarms per Fridge Week' = AVERAGE(method_summary[false_alarms_per_fridge_week])
+		formatString: 0.00
+		lineageTag: 9e5611bb-9c09-4391-a9e7-e23a9eeaa926
+
+	measure 'Sensor Faults Flagged' = AVERAGE(method_summary[sensor_faults_flagged_share])
+		formatString: 0.0%
+		lineageTag: a08bf16c-333d-469c-98ea-30104fe568ce
+
+	measure 'Detected Share by Type' = AVERAGE(method_by_incident[detected_share])
+		formatString: 0.0%
+		lineageTag: 98196c3e-d544-4800-9106-a2a4fd38f76a
+
+	measure 'Median Lead by Type' = AVERAGE(method_by_incident[median_lead_minutes])
+		formatString: #,0
+		lineageTag: 4310fd05-67dc-4a6a-a0ae-dca0d45aba6e
+
+	measure 'GBM Lead Minutes' = CALCULATE(MEDIAN(incidents[gbm_lead_minutes]), incidents[kind] <> "sensor_fault")
+		formatString: #,0
+		lineageTag: 6b49905d-af5a-4524-a397-491e539923ba
+
+	measure 'Logger Lead Minutes' = CALCULATE(MEDIAN(incidents[logger_lead_minutes]), incidents[kind] <> "sensor_fault")
+		formatString: #,0
+		lineageTag: 047f0abb-193f-45d5-8d04-1d045217dc6a
+
+	measure 'Model Size KB' = SUM(edge_benchmark[size_kb])
+		formatString: #,0.0
+		lineageTag: 4af11f6c-f3eb-4a4a-8157-18cf66a41a1d
+
+	measure 'Ms per Minute' = SUM(edge_benchmark[ms_per_minute])
+		formatString: 0.000
+		lineageTag: 5284a63b-e70f-4d20-98c0-2b8fb7c6d919
+
+	measure Agreement = AVERAGE(edge_benchmark[agreement_with_training_model])
+		formatString: 0.0%
+		lineageTag: e58b0789-3730-41cb-bc6c-de2dc687ff34
+
+	measure 'Window Accuracy' = AVERAGE(edge_benchmark[accuracy_on_windows])
+		formatString: 0.0%
+		lineageTag: 9feb7adf-db86-4060-a3fa-79abe370af68
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: d744241b-a535-4b3c-aa68-8dd81bff39e6
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+

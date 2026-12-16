@@ -1,0 +1,137 @@
+{
+  "thresholds": {
+    "gbm": 0.98,
+    "cnn": 0.99
+  },
+  "minute_level": {
+    "gbm": {
+      "normal": {
+        "precision": 0.995354421017654,
+        "recall": 0.9947082919137559,
+        "f1-score": 0.9950312515738299,
+        "support": 466768.0
+      },
+      "excursion": {
+        "precision": 0.9202196382428941,
+        "recall": 0.9293146752780768,
+        "f1-score": 0.9247447944560754,
+        "support": 30657.0
+      },
+      "sensor_fault": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3600.0
+      },
+      "accuracy": 0.9907449728057482,
+      "macro avg": {
+        "precision": 0.9718580197535159,
+        "recall": 0.9746743223972776,
+        "f1-score": 0.9732586820099685,
+        "support": 501025.0
+      },
+      "weighted avg": {
+        "precision": 0.9907904113351245,
+        "recall": 0.9907449728057482,
+        "f1-score": 0.9907662260331387,
+        "support": 501025.0
+      }
+    },
+    "cnn": {
+      "normal": {
+        "precision": 0.9930450500855381,
+        "recall": 0.9886560346896103,
+        "f1-score": 0.9908456820541229,
+        "support": 466768.0
+      },
+      "excursion": {
+        "precision": 0.8385249165364942,
+        "recall": 0.8930097530743386,
+        "f1-score": 0.8649101191040344,
+        "support": 30657.0
+      },
+      "sensor_fault": {
+        "precision": 0.9746663034595479,
+        "recall": 0.9938888888888889,
+        "f1-score": 0.9841837436391143,
+        "support": 3600.0
+      },
+      "accuracy": 0.9828411755900405,
+      "macro avg": {
+        "precision": 0.9354120900271933,
+        "recall": 0.958518225550946,
+        "f1-score": 0.9466465149324238,
+        "support": 501025.0
+      },
+      "weighted avg": {
+        "precision": 0.9834581288299789,
+        "recall": 0.9828411755900405,
+        "f1-score": 0.9830919980430358,
+        "support": 501025.0
+      }
+    }
+  },
+  "seconds": 86.0,
+  "fleets": {
+    "train": {
+      "fridges": 60,
+      "minutes": 1209600,
+      "normal_product_minutes_in_range": 1.0,
+      "normal_air_minutes_above_8c": 0.0051,
+      "missing_readings": 0.0247,
+      "incidents": {
+        "compressor_failure": 58,
+        "door_ajar": 55,
+        "power_outage": 47,
+        "sensor_fault": 39,
+        "door_traffic": 4
+      },
+      "incidents_breaching_8c": 140,
+      "label_share": {
+        "normal": 0.9298,
+        "excursion": 0.0644,
+        "sensor_fault": 0.0058
+      }
+    },
+    "validation": {
+      "fridges": 15,
+      "minutes": 302400,
+      "normal_product_minutes_in_range": 1.0,
+      "normal_air_minutes_above_8c": 0.0055,
+      "missing_readings": 0.0248,
+      "incidents": {
+        "door_ajar": 12,
+        "sensor_fault": 12,
+        "compressor_failure": 11,
+        "power_outage": 11
+      },
+      "incidents_breaching_8c": 28,
+      "label_share": {
+        "normal": 0.9442,
+        "excursion": 0.0487,
+        "sensor_fault": 0.0071
+      }
+    },
+    "test": {
+      "fridges": 25,
+      "minutes": 504000,
+      "normal_product_minutes_in_range": 1.0,
+      "normal_air_minutes_above_8c": 0.0082,
+      "missing_readings": 0.0263,
+      "incidents": {
+        "compressor_failure": 25,
+        "door_ajar": 22,
+        "sensor_fault": 20,
+        "power_outage": 17,
+        "door_traffic": 2
+      },
+      "incidents_breaching_8c": 51,
+      "label_share": {
+        "normal": 0.932,
+        "excursion": 0.0608,
+        "sensor_fault": 0.0071
+      }
+    }
+  },
+  "gbm_iterations": 300
+}

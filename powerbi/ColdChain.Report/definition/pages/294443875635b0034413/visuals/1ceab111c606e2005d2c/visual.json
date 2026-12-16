@@ -1,0 +1,152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1ceab111c606e2005d2c",
+  "position": {
+    "x": 650,
+    "y": 450,
+    "z": 42,
+    "height": 255,
+    "width": 610,
+    "tabOrder": 42
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alarms"
+                    }
+                  },
+                  "Property": "ts"
+                }
+              },
+              "queryRef": "alarms.ts",
+              "nativeQueryRef": "ts",
+              "displayName": "Alarm time"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "methods"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "methods.method",
+              "nativeQueryRef": "method",
+              "displayName": "Method"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alarms"
+                    }
+                  },
+                  "Property": "context"
+                }
+              },
+              "queryRef": "alarms.context",
+              "nativeQueryRef": "context",
+              "displayName": "What was happening"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alarms"
+                    }
+                  },
+                  "Property": "reading_c"
+                }
+              },
+              "queryRef": "alarms.reading_c",
+              "nativeQueryRef": "reading_c",
+              "displayName": "Reading C"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alarms"
+                    }
+                  },
+                  "Property": "product_temp_c"
+                }
+              },
+              "queryRef": "alarms.product_temp_c",
+              "nativeQueryRef": "product_temp_c",
+              "displayName": "Product C"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "alarms"
+                  }
+                },
+                "Property": "ts"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alarms raised'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

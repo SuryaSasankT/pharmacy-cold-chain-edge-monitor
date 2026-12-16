@@ -1,0 +1,39 @@
+{
+  "readings": 2313153,
+  "motes": 58,
+  "first": "2004-02-28 00:58:46.002832",
+  "last": "2004-04-05 11:02:32.715337",
+  "share_readings_above_50c": 0.1762,
+  "share_missing_voltage": 0.0404,
+  "by_voltage_band": {
+    "(0.0, 2.2]": {
+      "readings": 230390,
+      "share_above_50c": 0.9594
+    },
+    "(2.2, 2.3]": {
+      "readings": 159117,
+      "share_above_50c": 0.8518
+    },
+    "(2.3, 2.4]": {
+      "readings": 212008,
+      "share_above_50c": 0.163
+    },
+    "(2.4, 2.5]": {
+      "readings": 384278,
+      "share_above_50c": 0.0
+    },
+    "(2.5, 3.5]": {
+      "readings": 1234010,
+      "share_above_50c": 0.0
+    }
+  },
+  "minutes_with_a_reading": 0.6434,
+  "noise_chunks": 3951,
+  "noise_std_c": 0.0937,
+  "noise_p99_abs_c": 0.3332,
+  "fault_episodes": 295,
+  "gap_runs": 183093,
+  "gap_median_min": 1.0,
+  "gap_p95_min": 4.0,
+  "gap_max_min": 24757
+}

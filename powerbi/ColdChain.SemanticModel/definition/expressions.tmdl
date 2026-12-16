@@ -1,0 +1,5 @@
+expression DataFolder = "C:\pharmacy-cold-chain-edge-monitor\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5536d2b3-2bef-414c-8437-72379e9b9e5a
+
+	annotation PBI_ResultType = Text
+

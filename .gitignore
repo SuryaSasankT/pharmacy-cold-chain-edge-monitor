@@ -1,0 +1,11 @@
+data/
+powerbi/data/
+**/.pbi/
+edge/monitor_log.csv
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+.env
+*.part
