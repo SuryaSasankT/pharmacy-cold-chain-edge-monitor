@@ -5,7 +5,7 @@ Writes the platform files, a TMDL semantic model (tables, relationships, DAX mea
 
     python -m coldchain.export          # writes powerbi/data/*.parquet
     python powerbi/build_pbip.py
-    python powerbi/build_pbip.py --data-folder "D:\\work\\pharmacy-cold-chain-edge-monitor\\powerbi\\data\\"
+    python powerbi/build_pbip.py --data-folder "D:\\work\\pharmacy-cold-chain-edge-monitor\\powerbi\\data"
 
 Open ColdChain.pbip in Power BI Desktop, then Home > Refresh.
 """
@@ -433,13 +433,14 @@ def write_report(out: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Generate the Power BI project")
     ap.add_argument("--out", type=Path, default=HERE)
-    ap.add_argument("--data-folder", default=DEFAULT_DATA_FOLDER, help="folder with the parquet exports, ending in \\")
+    ap.add_argument("--data-folder", default=DEFAULT_DATA_FOLDER, help="folder with the parquet exports")
     args = ap.parse_args()
     theme = Path(f"{NAME}.Report/StaticResources/SharedResources/BaseThemes/{THEME}.json")
     if args.out.resolve() != HERE:
         (args.out / theme).parent.mkdir(parents=True, exist_ok=True)
         (args.out / theme).write_bytes((HERE / theme).read_bytes())
-    write_model(args.out, args.data_folder)
+    folder = args.data_folder.rstrip("\\/\"") + "\\"
+    write_model(args.out, folder)
     write_report(args.out)
     print(f"wrote {NAME}.pbip project to {args.out}")
 
